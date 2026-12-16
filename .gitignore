@@ -7,6 +7,23 @@ mygo_windows_*.syso
 /lilt.exe
 /design/
 
+# Cargo build outputs
+/target/
+**/target/
+
+# Windows binaries, debug symbols, and packaging outputs
+**/*.exe
+**/*.pdb
+**/*.dll
+**/*.lib
+**/*.exp
+**/dist/
+
+# Logs and temporary files
+**/*.log
+**/*.tmp
+*.swp
+.DS_Store
 debug.log
 RELEASING.md
 

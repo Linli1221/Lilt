@@ -1,11 +1,9 @@
 <div align="center">
-  <img src="resources/icon.png" alt="Lilt" width="96" height="96" />
+  <img src="apps/lilt-desktop/assets/icon.png" alt="Lilt" width="96" height="96" />
   <h1>Lilt</h1>
-  <p><strong>基于 MyGo 构建的 QQ 音乐 Native UI 客户端，追求安静、轻量、流畅的原生体验。</strong></p>
+  <p><strong>基于 Rust + GPUI 构建的 Windows 原生 QQ 音乐客户端，追求安静、轻量、流畅的原生体验。</strong></p>
   <p>
     <img src="https://img.shields.io/badge/Windows-0067C0?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoNy41djcuNUgwek04LjUgMEgxNnY3LjVIOC41ek0wIDguNWg3LjVWMTZIMHpNOC41IDguNUgxNlYxNkg4LjV6Ii8%2BPC9zdmc%2B" alt="Windows" />
-    <img src="https://img.shields.io/badge/macOS-303030?logo=apple&amp;logoColor=white" alt="macOS" />
-    <img src="https://img.shields.io/badge/Linux-FCC624?logo=linux&amp;logoColor=black" alt="Linux" />
   </p>
   <p>
     <a href="#功能">功能</a> ·
@@ -15,10 +13,6 @@
   </p>
 </div>
 
-<p align="center">
-  <img src="assets/screenshot.png" alt="Lilt 界面预览" width="92%" />
-</p>
-
 ## 功能
 
 - QQ / 微信扫码登录
@@ -26,35 +20,28 @@
 - 搜索单曲、歌手、专辑，支持搜索联想
 - 在线播放受支持的音乐，支持音质切换
 - 音量平衡模式，减小不同歌曲之间的音量差异
-- 外部歌词：桌面歌词、Windows任务栏歌词、macOS 刘海屏歌词
+- 外部歌词：桌面歌词、Windows 任务栏歌词
 
 > 未登录可浏览和播放 QQ 允许匿名收听的歌曲。左下角「登录 QQ 音乐」可选择使用手机 QQ 或微信扫码。会员与版权权限由 QQ 音乐服务决定。
 
-> **macOS 用户提示**　Lilt 恢复登录时，系统可能会请求访问钥匙串。确认应用来源可信后，可输入 Mac 登录密码并点击「始终允许」。由于使用临时签名，更新后可能需要重新授权。
-
 ## 构建
 
-需要 Go 1.27.3+，纯 Go 构建，无需 C 工具链。`vendor/` 已包含固定版本的依赖及本地补丁，可直接构建。
+需要 Rust 工具链（Windows MSVC 或 `x86_64-pc-windows-gnu` + LLVM-MinGW）。`.cargo/config.toml` 已包含预编译的 GPUI D3D11 着色器配置（`.cargo/gpui-shaders/`）。
 
-更新依赖或运行 `go mod vendor` 后，必须在项目根目录运行 `go run ./scripts/vendor-patches apply`，重建 `vendor/` 并重新应用 MyGo 和 FLAC 补丁，否则可能编译失败。只读校验用 `go run ./scripts/vendor-patches check`。详见[本地补丁说明](patches/README.md)。
-
-```bash
-go tool mygo dev                                             # 开发模式运行
-go tool mygo build                                           # 构建当前平台到 build/
-go tool mygo build -skip-installer -platform windows/amd64   # Windows 仅生成可执行文件（跳过 NSIS 安装包）
-go tool mygo build -platform darwin/arm64,linux/amd64        # 指定目标平台（支持 windows/darwin/linux 的 amd64/arm64）
-go test ./internal/...                                       # 运行测试
-go tool mygo vet .                                           # 静态检查
+```powershell
+cargo check --workspace --all-targets             # 全量静态检查
+cargo test --workspace                            # 运行全部工作区测试
+cargo build --release -p lilt-desktop             # 构建桌面端发布二进制
+cargo run -p xtask -- changelog --version 0.7.0   # 发布打包与签名辅助命令（详见 xtask/README.md）
 ```
 
-> 说明：Windows 完整安装器需要 NSIS（Windows 上构建会自动下载，Linux 交叉构建需先安装 `nsis`）；macOS 的 `.dmg` 打包与签名需在 macOS 环境下执行。
+> 说明：Windows 安装包生成需要安装 NSIS（`makensis`）。原 Go/MyGo 历史版本保留在 `main` 分支。
 
 ## 致谢
 
-- [MyGo](https://github.com/egoist/mygo)：原生 UI 与应用框架
-- [mygo-cloudmusic](https://github.com/egoist/mygo-cloudmusic)：网易云原生界面与播放器
-- [qq-music-api](https://github.com/Rain120/qq-music-api)：提供登陆、个人内容获取、歌曲播放等
-- [Linux DO](https://linux.do/) 社区
+- [GPUI](https://github.com/zed-industries/zed)：高性能 GPU 加速原生 UI 框架
+- [MyGo](https://github.com/egoist/mygo) / [Lilt (Go)](https://github.com/Amamiya23/Lilt)：原版界面设计与交互参考
+- [qq-music-api](https://github.com/Rain120/qq-music-api)：提供登录、个人内容获取、歌曲播放等
 
 **本项目与 QQ 音乐官方无关，音乐版权归各权利人所有。**
 

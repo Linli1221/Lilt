@@ -1,0 +1,17 @@
+# Windows MSVC targets (x86_64 primary, aarch64 optional).
+[target.x86_64-pc-windows-msvc]
+# Standard dynamic CRT (/MD) matches GPUI, ring, and Windows SDK libraries.
+
+[target.aarch64-pc-windows-msvc]
+# Standard dynamic CRT (/MD) for Windows on ARM64.
+
+# When building on x86_64-pc-windows-gnu with llvm-mingw on PATH, use rustc's
+# bundled rust-lld and self-contained GNU runtime libraries so linking succeeds cleanly.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]
+
+# Precompiled GPUI D3D11 .cso shaders (compiled via system d3dcompiler_47.dll)
+# so gpui_renderer_d3d11 builds cleanly even when Windows SDK fxc.exe is absent.
+[env]
+GPUI_SHADERS_DIR = { value = ".cargo/gpui-shaders", relative = true }

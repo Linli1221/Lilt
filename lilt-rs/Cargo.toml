@@ -1,0 +1,96 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/lilt-core",
+    "crates/lilt-network",
+    "crates/lilt-qqmusic",
+    "crates/lilt-lyrics",
+    "crates/lilt-audio",
+    "crates/lilt-player",
+    "crates/lilt-ui",
+    "crates/lilt-stage",
+    "crates/lilt-win-shell",
+    "crates/lilt-updater",
+    "apps/lilt-desktop",
+    "probes/check-memory",
+    "probes/check-window-state",
+    "probes/desktop-lyrics-probe",
+    "probes/taskbar-lyrics-probe",
+    "xtask",
+]
+
+[workspace.package]
+version = "0.7.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[workspace.lints.cargo]
+unused_dependencies = "allow"
+
+[workspace.dependencies]
+# Internal crates
+lilt-core = { path = "crates/lilt-core" }
+lilt-network = { path = "crates/lilt-network" }
+lilt-qqmusic = { path = "crates/lilt-qqmusic" }
+lilt-lyrics = { path = "crates/lilt-lyrics" }
+lilt-audio = { path = "crates/lilt-audio" }
+lilt-player = { path = "crates/lilt-player" }
+lilt-ui = { path = "crates/lilt-ui" }
+lilt-stage = { path = "crates/lilt-stage" }
+lilt-win-shell = { path = "crates/lilt-win-shell" }
+lilt-updater = { path = "crates/lilt-updater" }
+
+# GPUI (crates.io 0.3.0, zero fork; windows-manifest disabled so apps/lilt-desktop owns its manifest)
+gpui = { version = "0.3.0", default-features = false, features = ["font-kit"] }
+gpui_platform_windows = { version = "0.3.0", default-features = false, features = ["d3d11"] }
+
+# Windows API (>= 0.58, aligned with gpui_platform_windows 0.3.0 -> 0.62)
+windows = "0.62.2"
+windows-core = "0.62.2"
+windows-registry = "0.6.1"
+embed-resource = "3.0.12"
+
+# Async & Networking
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "sync", "time", "macros", "io-util", "fs", "net"] }
+reqwest = { version = "0.12.28", default-features = false, features = ["rustls-tls", "json", "stream", "gzip", "cookies"] }
+async-trait = "0.1.92"
+url = "2.5.9"
+wiremock = "0.6.5"
+
+# Serialization & Core Utilities
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+anyhow = "1.0.105"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+chrono = { version = "0.4.46", features = ["serde"] }
+dirs = "7.0.0"
+parking_lot = "0.13.0"
+regex = "1.13.2"
+smallvec = "1.16.6"
+unicode-segmentation = "1.14.0"
+tempfile = "3.27.0"
+
+# Crypto, Encoding, Compression, Updater
+aes-gcm = "0.10"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+sha2 = "0.10.9"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.9"
+flate2 = "1.1.11"
+encoding_rs = "0.8.44"
+semver = "1.0.28"
+zip = "9.9.0"
+
+# Audio & Playback
+symphonia = { version = "0.6.1", default-features = false, features = ["opt-simd", "all-meta", "flac", "mp3", "pcm", "wav", "aac", "isomp4"] }
+rubato = "5.1.1"
+ringbuf = "0.6.0"
+
+# Desktop UI, Images, Tray
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp", "ico", "gif"] }
+rayon = "1.12.0"
+tray-icon = "0.28.0"
+muda = "0.22.2"

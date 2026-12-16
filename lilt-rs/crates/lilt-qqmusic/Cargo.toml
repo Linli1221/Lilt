@@ -1,0 +1,47 @@
+[package]
+name = "lilt-qqmusic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lilt-core.workspace = true
+lilt-network.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+aes-gcm.workspace = true
+aes = "0.8.4"
+cbc = "0.1.2"
+md-5 = "0.10.6"
+num-bigint = "0.4.8"
+flate2.workspace = true
+encoding_rs.workspace = true
+sha2.workspace = true
+hex.workspace = true
+base64.workspace = true
+rand.workspace = true
+url.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+regex.workspace = true
+image.workspace = true
+chrono.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security_Credentials",
+    "Win32_Storage_FileSystem",
+] }
+
+[dev-dependencies]
+wiremock.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }
+
+[lints]
+workspace = true

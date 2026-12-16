@@ -1,0 +1,28 @@
+[package]
+name = "lilt-network"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lilt-core.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+url.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+parking_lot.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Networking_WinHttp",
+    "Win32_System_Registry",
+] }
+windows-registry.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "io-util"] }
+
+[lints]
+workspace = true

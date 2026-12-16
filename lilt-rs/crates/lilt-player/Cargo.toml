@@ -1,0 +1,42 @@
+[package]
+name = "lilt-player"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lilt-core.workspace = true
+lilt-audio.workspace = true
+lilt-lyrics.workspace = true
+lilt-network.workspace = true
+symphonia.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+hex.workspace = true
+parking_lot.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { workspace = true, features = [
+    "Foundation",
+    "Media",
+    "Media_Control",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_WinRT",
+] }
+
+[dev-dependencies]
+wiremock.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true
